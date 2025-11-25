@@ -1,0 +1,147 @@
+[gd_scene load_steps=3 format=3 uid="uid://bnu1r5a266w1a"]
+
+[ext_resource type="Script" uid="uid://bwygdwqtysfvo" path="res://Stages/Main Menu/main_menu.gd" id="1_bfnqi"]
+[ext_resource type="Texture2D" uid="uid://dxcnf0wkb6rdj" path="res://Assets/Images/REACTORINCIDENT.png" id="2_y5bvh"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_bfnqi")
+
+[node name="Background Img" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_y5bvh")
+
+[node name="ButtonContainer" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.37
+anchor_top = 0.26900002
+anchor_right = 0.63000005
+anchor_bottom = 0.731
+offset_left = -0.23999023
+offset_top = -0.31201172
+offset_right = 0.2399292
+offset_bottom = 0.3119812
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="MainButtons" type="VBoxContainer" parent="ButtonContainer"]
+custom_minimum_size = Vector2(300, 300)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 10
+alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Play" type="Button" parent="ButtonContainer/MainButtons"]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Play"
+
+[node name="Settings" type="Button" parent="ButtonContainer/MainButtons"]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Settings"
+
+[node name="Quit" type="Button" parent="ButtonContainer/MainButtons"]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Quit"
+
+[node name="Title" type="RichTextLabel" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.39600003
+anchor_top = 0.07700001
+anchor_right = 0.60400003
+anchor_bottom = 0.231
+offset_left = -0.1920166
+offset_top = 0.10399628
+offset_right = 0.19195557
+offset_bottom = 0.31199646
+grow_horizontal = 2
+text = "Project G"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SettingsMenu" type="Panel" parent="."]
+custom_minimum_size = Vector2(300, 400)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.22700001
+anchor_top = 0.18400002
+anchor_right = 0.77300006
+anchor_bottom = 0.81600004
+offset_left = -0.5040283
+offset_top = -0.23200989
+offset_right = 0.50390625
+offset_bottom = 0.23199463
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SettingsBack" type="Button" parent="SettingsMenu"]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.75100005
+anchor_top = 0.81000006
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -0.1300354
+offset_top = -0.10003662
+grow_horizontal = 0
+grow_vertical = 0
+text = "Back"
+
+[node name="Options" type="VBoxContainer" parent="SettingsMenu"]
+custom_minimum_size = Vector2(300, 400)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VolumeSlider" type="HBoxContainer" parent="SettingsMenu/Options"]
+layout_mode = 2
+
+[node name="HSlider" type="HSlider" parent="SettingsMenu/Options/VolumeSlider"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="SettingsMenu/Options/VolumeSlider"]
+layout_mode = 2
+text = "Volume"
+
+[node name="Fullscreen" type="HBoxContainer" parent="SettingsMenu/Options"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="SettingsMenu/Options/Fullscreen"]
+layout_mode = 2
+text = "Full Screen"
+
+[node name="CheckButton" type="CheckButton" parent="SettingsMenu/Options/Fullscreen"]
+layout_mode = 2
+
+[connection signal="focus_entered" from="." to="." method="_on_focus_entered"]
+[connection signal="ready" from="ButtonContainer/MainButtons" to="." method="_on_main_buttons_ready"]
+[connection signal="pressed" from="ButtonContainer/MainButtons/Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="ButtonContainer/MainButtons/Settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="ButtonContainer/MainButtons/Quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="SettingsMenu/SettingsBack" to="." method="_on_settings_back_pressed"]
